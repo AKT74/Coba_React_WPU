@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Belajar React</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+</head>
+
+<body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/babel">
+        const container = document.getElementById('root');
+        const root = ReactDOM.createRoot(container);
+
+        //komponen header
+        function Header({teacher}) {
+            return (<h1>Belajar React bareng {teacher ? teacher : "Teacher"}</h1>);
+        }
+
+        //komponen utama, contoh komponen didalam komponen
+        function HomePage() {
+            //data siswa
+            const students = ['Andi', 'Caca', 'Dodi', 'Budi'];
+            return (
+                // header dipisah ke komponen terpisah
+                <>
+                    <Header teacher="John Doe" />
+                    <ul>
+                        {students.map((student) => (
+                            <li key={student}>{student}</li>
+                        ))}
+                    </ul>
+                </>
+            );
+        }
+
+
+        root.render(<HomePage />);
+    </script>
+</body>
+
+</html>

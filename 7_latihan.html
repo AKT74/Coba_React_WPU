@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Belajar React</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+</head>
+
+<body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/babel">
+        const container = document.getElementById('root');
+        const root = ReactDOM.createRoot(container);
+
+        //komponen homepage
+        function Header(props) {
+            return (<p1>    {props.number}  </p1>);
+        }
+        function Button(props) {
+            return (<button onClick={props.onClick}>{props.label}</button>);
+        }
+        //komponen utama
+        //state digunakan untuk menyimpan data yang bisa berubah
+        function HomePage() {
+            const [number, setNumber] = React.useState(0);
+
+            function incNumber() {
+                setNumber(number + 1);
+            }
+            function decNumber() {
+                setNumber(number - 1);
+            }
+            function resetNumber() {
+                setNumber(0);
+                
+            }
+            return (
+                //header dipisah ke komponen terpisah
+                <>
+                    <Button label="-" onClick={decNumber} />
+                    <Header number={number}/>
+                    <Button label="+" onClick={incNumber} />
+                    <br/> <br/>
+                    <Button label="Reset" onClick={resetNumber} />  
+                    
+                </>
+            );
+        }
+        
+
+
+        root.render(<HomePage />);
+    </script>
+</body>
+
+</html>

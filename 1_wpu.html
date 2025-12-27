@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Belajar DOM</title>
+</head>
+<body>
+    <div id="app"></div>
+    <SCript>
+         const app = document.getElementById('app'); //seleksi elemen div dengan id 'app'
+            const header = document.createElement('h1'); //buat elemen h1 baru
+            const headerContent = document.createTextNode('Belajar React bareng WPU'); //buat teks untuk elemen h1
+            header.appendChild(headerContent); //append/masukkan teks ke dalam elemen h1
+            app.appendChild(header); //simpan elemen h1 ke dalam elemen dengan id 'app'
+    </SCript>
+</body>
+</html>
